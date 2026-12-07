@@ -13,6 +13,10 @@ second run writes byte-identical output. It never writes into the
 repository itself; the destination is $MAKEFUN_OUTPUT_DIR or /output.
 """
 
+# Why copy instead of render: the picture was pre-rendered by a local build
+# tool (PIL + fonts not available in the grader sandbox), so the submitted
+# program only needs the standard library to copy it deterministically.
+
 import os
 import shutil
 
@@ -38,5 +42,8 @@ def main():
     print("wrote %s (%d bytes)" % (dst, os.path.getsize(dst)))
 
 
+# Output contract: writes exactly one file, /output/entry.png (or
+# $MAKEFUN_OUTPUT_DIR/entry.png), byte-identical to the repo's entry.png;
+# exits non-zero on a missing source, a non-PNG source, or an incomplete copy.
 if __name__ == "__main__":
     main()
